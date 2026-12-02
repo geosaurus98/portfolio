@@ -43,6 +43,7 @@ export const projects: Project[] = [
     ],
     detail: {
       overview: "Clanker is a tracked autonomous robot built for the UC RoboCup Competition. A Teensy 4.0 coordinates navigation, object collection, sorting, and return-to-base behaviour. Distance sensors locate obstacles and candidate objects; an inductive sensor classifies metal, and a colour sensor identifies the bases.",
+      contribution: "I added moving-average filters for the BNO055 IMU and implemented stuck detection on the Teensy 4.0. The detector compares successive filtered gravity readings and flags the robot if they stay within a small tolerance for several checks. For debugging, I added Bluetooth telemetry to inspect those readings and commands to adjust the tolerances and the number of quiet checks while the robot was running.",
       highlights: [
         "Separated high-level goals, detection states, and drive commands into layered state machines.",
         "Used BNO055 IMU heading feedback and PID correction for navigation.",
