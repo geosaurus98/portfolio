@@ -40,7 +40,8 @@ Open [http://localhost:3001](http://localhost:3001).
 
 ### Nice to have
 
-- [ ] **RoboCup video** — drop the video file into `public/projects/robocup/` named `video.mp4`. Add a `video` entry to the RoboCup project once the file exists.
+- [x] **RoboCup case study** — added a navigation state-machine diagram and support for a YouTube video gallery.
+- [ ] **RoboCup competition footage** — add the four unlisted YouTube IDs and descriptive titles to the RoboCup project's `youtubeVideos` array. Keep **Allow embedding** enabled in YouTube Studio.
 - [ ] **Custom domain** — after you have the role, or if you already own a domain.
 - [x] **About section** — on the home page (`src/app/page.tsx`).
 
@@ -73,8 +74,8 @@ public/
   George_Johnson_CV.pdf         # <-- add this
   projects/
     robocup/
-      video.mp4                 # <-- add this
-      *.jpg / *.png             # project photos
+      robot.webp                # competition robot photo
+      fsm-diagram.webp          # navigation state machines
     <other-project-id>/
       *.jpg / *.png
 ```
@@ -83,7 +84,7 @@ public/
 
 1. Add an entry to the `projects` array in `src/data/projects.ts` with a unique `id`.
 2. Set `category: "software"` for software side projects (shown in their own section), or leave it out for engineering projects.
-3. Fill in the `detail` object: `overview`, `highlights`, `challenge`, `outcome`, plus optional `contribution`, `metrics`, `diagram`, `video`, and `images`.
+3. Fill in the `detail` object: `overview`, `highlights`, `challenge`, `outcome`, plus optional `contribution`, `metrics`, `diagram`, `softwareArchitecture`, `video` (local), `youtubeVideos` (YouTube IDs and titles), and `images`.
 4. Drop any photos into `public/projects/<id>/` and reference them in `images`.
 5. The project card and detail page are generated automatically — no other files to touch.
 

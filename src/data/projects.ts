@@ -22,11 +22,70 @@ export type ProjectDetail = {
   outcome: string;
   metrics?: Metric[];
   diagram?: StateDiagramData;
+  softwareArchitecture?: { src: string; alt: string; description: string };
+  youtubeVideos?: { id: string; title: string }[];
   video?: { src: string; caption?: string };
   images?: { src: string; alt: string; caption?: string }[];
 };
 
 export const projects: Project[] = [
+  {
+    id: "robocup",
+    title: "RoboCup Autonomous Robot",
+    subtitle: "1st place · UC RoboCup Competition · Team project",
+    description: "Teensy 4.0 firmware for an autonomous collection robot: navigate obstacles, identify metal objects, sort them, and return to base using sensor feedback and layered state machines.",
+    tags: [
+      "C++",
+      "Teensy 4.0",
+      "PID Control",
+      "State Machines",
+      "Sensor Integration"
+    ],
+    detail: {
+      overview: "Clanker is a tracked autonomous robot built for the UC RoboCup Competition. A Teensy 4.0 coordinates navigation, object collection, sorting, and return-to-base behaviour. Distance sensors locate obstacles and candidate objects; an inductive sensor classifies metal, and a colour sensor identifies the bases.",
+      highlights: [
+        "Separated high-level goals, detection states, and drive commands into layered state machines.",
+        "Used BNO055 IMU heading feedback and PID correction for navigation.",
+        "Combined time-of-flight, ultrasonic, inductive, and colour sensing for distinct tasks.",
+        "Coordinated motor outputs, servo sorting arms, and a deposit gate with non-blocking scheduled tasks.",
+        "Added IMU-based stuck detection, escape behaviour, and Bluetooth parameter tuning."
+      ],
+      challenge: "Navigation, sensing, and sorting needed to run together without long blocking operations. Breaking the behaviour into scheduled modules made it possible to handle obstacles and collection sequences while keeping control updates responsive.",
+      outcome: "The team placed first at the UC RoboCup Competition. The firmware coordinates autonomous navigation, metal classification, sorting, and homing on one microcontroller. The repository documents the module structure, task intervals, hardware interfaces, and runtime tuning commands.",
+      metrics: [
+        {
+          label: "MCU",
+          value: "Teensy 4.0"
+        },
+        {
+          label: "Control",
+          value: "IMU + PID"
+        },
+        {
+          label: "Language",
+          value: "C++"
+        },
+        {
+          label: "Result",
+          value: "1st place"
+        }
+      ],
+      softwareArchitecture: {
+        src: "/projects/robocup/fsm-diagram.webp",
+        alt: "Navigation state-machine diagram showing sensor input feeding the detection state, which informs drive and goal state decisions",
+        description: "The detection controller classifies sensor readings. The drive controller uses that state to choose how the robot moves, such as reversing after a collision. The goal controller uses detection, weight count, and return-to-base timing to choose an objective. The movement controller uses IMU feedback and PID correction when steering."
+      },
+      images: [
+        {
+          src: "/projects/robocup/robot.webp",
+          alt: "Tracked autonomous robot with stacked acrylic electronics decks, a battery on top, a sensor housing at the front and a sorting mechanism underneath",
+          caption: "Clanker, the team's RoboCup robot, on the lab bench"
+        }
+      ]
+    },
+    github: "https://github.com/geosaurus98/RoboCup",
+    featured: true
+  },
   {
     id: "trimble-surveying",
     title: "Horus — Embedded Linux Surveying Accessory",
@@ -72,58 +131,6 @@ export const projects: Project[] = [
       ],
       contribution: "My work focused on laser rangefinder evaluation, firmware architecture, the Python-to-C rebuild, peripheral communication, and hardware–software debugging. The carrier PCB and mechanical assembly were team workstreams."
     },
-    featured: true
-  },
-  {
-    id: "robocup",
-    title: "RoboCup Autonomous Robot",
-    subtitle: "1st place · UC RoboCup Competition · Team project",
-    description: "Teensy 4.0 firmware for an autonomous collection robot: navigate obstacles, identify metal objects, sort them, and return to base using sensor feedback and layered state machines.",
-    tags: [
-      "C++",
-      "Teensy 4.0",
-      "PID Control",
-      "State Machines",
-      "Sensor Integration"
-    ],
-    detail: {
-      overview: "Clanker is a tracked autonomous robot built for the UC RoboCup Competition. A Teensy 4.0 coordinates navigation, object collection, sorting, and return-to-base behaviour. Distance sensors locate obstacles and candidate objects; an inductive sensor classifies metal, and a colour sensor identifies the bases.",
-      highlights: [
-        "Separated high-level goals, detection states, and drive commands into layered state machines.",
-        "Used BNO055 IMU heading feedback and PID correction for navigation.",
-        "Combined time-of-flight, ultrasonic, inductive, and colour sensing for distinct tasks.",
-        "Coordinated motor outputs, servo sorting arms, and a deposit gate with non-blocking scheduled tasks.",
-        "Added IMU-based stuck detection, escape behaviour, and Bluetooth parameter tuning."
-      ],
-      challenge: "Navigation, sensing, and sorting needed to run together without long blocking operations. Breaking the behaviour into scheduled modules made it possible to handle obstacles and collection sequences while keeping control updates responsive.",
-      outcome: "The team placed first at the UC RoboCup Competition. The firmware coordinates autonomous navigation, metal classification, sorting, and homing on one microcontroller. The repository documents the module structure, task intervals, hardware interfaces, and runtime tuning commands.",
-      metrics: [
-        {
-          label: "MCU",
-          value: "Teensy 4.0"
-        },
-        {
-          label: "Control",
-          value: "IMU + PID"
-        },
-        {
-          label: "Scheduling",
-          value: "Cooperative"
-        },
-        {
-          label: "Language",
-          value: "C++"
-        }
-      ],
-      images: [
-        {
-          src: "/projects/robocup/robot.webp",
-          alt: "Tracked autonomous robot with stacked acrylic electronics decks, a battery on top, a sensor housing at the front and a sorting mechanism underneath",
-          caption: "Clanker, the team's RoboCup robot, on the lab bench"
-        }
-      ]
-    },
-    github: "https://github.com/geosaurus98/RoboCup",
     featured: true
   },
   {

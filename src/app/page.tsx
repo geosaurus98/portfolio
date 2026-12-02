@@ -73,9 +73,8 @@ export default function Home() {
               From sensor readings to system behaviour
             </h2>
             <p className="text-[var(--text-2)] max-w-2xl leading-relaxed mb-10">
-              Three projects showing how I approach firmware architecture,
-              control, and integration — including the constraints and what
-              testing revealed.
+              Explore the firmware behind a first-place RoboCup robot, an
+              embedded Linux surveying accessory, and an STM32 step counter.
             </p>
           </AnimateIn>
           <div className="grid md:grid-cols-3 gap-6">

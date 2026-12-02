@@ -154,10 +154,63 @@ export default async function ProjectPage({
               </section>
             )}
 
+            {detail.softwareArchitecture && (
+              <section className="fade-up fade-delay-3">
+                <SectionHeader label="Software Architecture" />
+                <p className="text-[var(--text-2)] leading-relaxed mb-5">
+                  {detail.softwareArchitecture.description}
+                </p>
+                <a
+                  href={detail.softwareArchitecture.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={detail.softwareArchitecture.src}
+                    alt={detail.softwareArchitecture.alt}
+                    loading="lazy"
+                    className="w-full h-auto rounded-lg border border-[var(--border)] hover:border-[var(--accent-40)] transition-colors"
+                  />
+                </a>
+              </section>
+            )}
+
             {detail.diagram && (
               <section className="fade-up fade-delay-3">
                 <SectionHeader label="State Machine" />
                 <StateDiagram data={detail.diagram} />
+              </section>
+            )}
+
+            {detail.youtubeVideos && detail.youtubeVideos.length > 0 && (
+              <section className="fade-up fade-delay-3">
+                <SectionHeader label="Competition Footage" />
+                <div className="grid gap-6 sm:grid-cols-2">
+                  {detail.youtubeVideos.map(({ id, title }) => (
+                    <figure key={id}>
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${id}`}
+                        title={title}
+                        loading="lazy"
+                        allow="fullscreen; picture-in-picture"
+                        allowFullScreen
+                        className="aspect-video w-full rounded-lg border border-[var(--border)] bg-[var(--surface)]"
+                      />
+                      <figcaption className="mt-2 text-sm">
+                        <a
+                          href={`https://www.youtube.com/watch?v=${id}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[var(--accent)] hover:underline"
+                        >
+                          {title} ↗
+                        </a>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
               </section>
             )}
 
