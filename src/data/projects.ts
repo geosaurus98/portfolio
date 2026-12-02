@@ -24,6 +24,7 @@ export type ProjectDetail = {
   diagram?: StateDiagramData;
   softwareArchitecture?: { src: string; alt: string; description: string };
   youtubeVideos?: { id: string; title: string }[];
+  youtubePlaylist?: string;
   video?: { src: string; caption?: string };
   images?: { src: string; alt: string; caption?: string }[];
 };
@@ -71,6 +72,16 @@ export const projects: Project[] = [
           value: "1st place"
         }
       ],
+      youtubeVideos: [
+        { id: "DAooKi4iVBo", title: "RoboCup – Round 20" },
+        { id: "fLRJatmzkzk", title: "RoboCup – Round 40" },
+        { id: "SVP1X-fpwyk", title: "RoboCup – Round 61" },
+        { id: "eTkOs81MGOg", title: "RoboCup – Round 72" },
+        { id: "M7_ww2779VY", title: "RoboCup – Round 77" },
+        { id: "xzZgLHM4QYU", title: "RoboCup – Round 80" },
+        { id: "pivgFha7fCQ", title: "RoboCup – Round 81" }
+      ],
+      youtubePlaylist: "https://www.youtube.com/playlist?list=PLJ0cnqiOyKyM",
       softwareArchitecture: {
         src: "/projects/robocup/fsm-diagram.webp",
         alt: "Navigation state-machine diagram showing sensor input feeding the detection state, which informs drive and goal state decisions",

@@ -187,6 +187,16 @@ export default async function ProjectPage({
             {detail.youtubeVideos && detail.youtubeVideos.length > 0 && (
               <section className="fade-up fade-delay-3">
                 <SectionHeader label="Competition Footage" />
+                {detail.youtubePlaylist && (
+                  <a
+                    href={detail.youtubePlaylist}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mb-5 text-sm text-[var(--accent)] hover:underline"
+                  >
+                    Watch the full playlist on YouTube ↗
+                  </a>
+                )}
                 <div className="grid gap-6 sm:grid-cols-2">
                   {detail.youtubeVideos.map(({ id, title }) => (
                     <figure key={id}>
