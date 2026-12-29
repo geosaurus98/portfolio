@@ -67,16 +67,30 @@ export default async function ProjectPage({
             ))}
           </div>
 
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-body)] transition-colors border border-[var(--border)] hover:border-[var(--accent-40)] px-3 py-2 rounded"
-            >
-              <GitHubIcon />
-              View on GitHub
-            </a>
+          {(project.demo || project.github) && (
+            <div className="flex flex-wrap gap-3">
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-white bg-[var(--accent-strong)] hover:bg-[var(--accent-dim)] transition-colors px-3 py-2 rounded"
+                >
+                  Try it live ↗
+                </a>
+              )}
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-body)] transition-colors border border-[var(--border)] hover:border-[var(--accent-40)] px-3 py-2 rounded"
+                >
+                  <GitHubIcon />
+                  View on GitHub
+                </a>
+              )}
+            </div>
           )}
         </div>
 

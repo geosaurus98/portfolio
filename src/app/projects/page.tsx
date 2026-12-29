@@ -65,6 +65,11 @@ function ProjectCard({ project }: { project: Project }) {
             {project.subtitle && (
               <p className="text-xs text-[var(--accent)] mt-0.5">{project.subtitle}</p>
             )}
+            {project.demo && (
+              <span className="inline-block mt-2 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[var(--accent-10)] text-[var(--accent)]">
+                ● Live demo
+              </span>
+            )}
           </div>
           {project.github && (
             <span className="text-[var(--text-muted)] ml-4 shrink-0 mt-0.5" aria-hidden="true">
