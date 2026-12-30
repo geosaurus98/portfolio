@@ -9,6 +9,7 @@ export type Project = {
   description: string;
   tags: string[];
   github?: string;
+  demo?: string;
   featured?: boolean;
   category?: "engineering" | "software";
   detail?: ProjectDetail;
@@ -452,6 +453,42 @@ export const projects: Project[] = [
     github: "https://github.com/geosaurus98/farm-weather-station"
   },
   {
+    id: "hop-farm-app",
+    title: "Hop Farm Mite Monitoring App",
+    subtitle: "Client project · Used on a working hop farm",
+    category: "software",
+    description: "An offline-first tablet app for a Nelson hop farm: workers record mite sample bags in the field without signal, analyse leaves in the office, and export season trends to Excel, with Google Sheets as the database.",
+    tags: [
+      "JavaScript",
+      "PWA",
+      "IndexedDB",
+      "Google Apps Script",
+      "Offline-first",
+      "Playwright"
+    ],
+    detail: {
+      overview: "Hop growers monitor two-spotted spider mites and their predators by sampling leaves from each block every week. This app replaces paper sheets: collectors log sample bags in the field, analysts count mites leaf by leaf in the office, and the farm sees week-by-week trends per block. It installs on shared tablets, works with no signal, and uploads automatically once back in range.",
+      contribution: "I built the app end to end for the farm: requirements gathered with the grower, the offline web app, the Google Sheets backend, the test suite, and a separate test copy (app, server and sheets) so changes are tried before they reach workers.",
+      highlights: [
+        "Saved records and their upload queue in one IndexedDB transaction, so nothing is lost if the app closes or the tablet restarts.",
+        "Sent edits as field-level patches, so two people changing different fields of the same sample never overwrite each other.",
+        "Used Google Sheets and Apps Script as a free, familiar database that the farm can open, filter and download directly.",
+        "Enforced sample statuses and four permission levels in the app and again on the server, with an audit log for changes to completed samples.",
+        "Added a live leaves-to-collect target from each block's area, leaf-by-leaf counting with large touch controls, and CSV exports that open in Excel.",
+        "Extended it with a Plant Health section and built-in identification guides that work offline."
+      ],
+      challenge: "Field work happens out of signal on shared tablets, by people who shouldn't need passwords or training. The design had to make data loss impossible, keep tablets fast as seasons accumulate, and still leave the farm with ordinary spreadsheets it controls.",
+      outcome: "The app is in use on the farm. Releases go through a separate test copy first, and around 70 automated tests (unit, backend, Python tools and end-to-end browser runs) cover the rules, the server API and complete workflows. Further sections such as a spray diary are planned with the grower.",
+      metrics: [
+        { label: "Users", value: "Farm workers" },
+        { label: "Offline", value: "Fully" },
+        { label: "Database", value: "Google Sheets" },
+        { label: "Tests", value: "~70" }
+      ]
+    },
+    github: "https://github.com/geosaurus98/HopFarmApplication"
+  },
+  {
     id: "nba-stats-hub",
     title: "NBA Stats Hub",
     subtitle: "Personal project · TypeScript · React",
@@ -483,7 +520,8 @@ export const projects: Project[] = [
         { label: "CI", value: "GitHub Actions" }
       ]
     },
-    github: "https://github.com/geosaurus98/NbaStats"
+    github: "https://github.com/geosaurus98/NbaStats",
+    demo: "https://geosaurus98.github.io/NbaStats/"
   },
   {
     id: "trip-budget-explorer",
@@ -523,7 +561,7 @@ export const projects: Project[] = [
     title: "GamesApp",
     subtitle: "Personal project · Installable web app",
     category: "software",
-    description: "A collection of 17 browser games, including Sudoku, five solitaire variants, Connect Four, and daily word puzzles, that installs to a phone's home screen and works offline.",
+    description: "A collection of 26 browser games, including Sudoku, five solitaire variants, Reversi, Nonograms, and daily word puzzles, that installs to a phone's home screen and works offline.",
     tags: [
       "JavaScript",
       "PWA",
@@ -540,15 +578,50 @@ export const projects: Project[] = [
         "Tested every game's logic with Node's built-in test runner."
       ],
       challenge: "Games needed to feel responsive on a phone held upright, save progress automatically, and keep working without a connection. Keeping logic separate from the UI made the rules testable without a browser.",
-      outcome: "Delivered 17 playable games, from card and puzzle games to arcade classics, with saved progress, best scores, and offline support, each backed by logic tests.",
+      outcome: "Delivered 26 playable games, from card and puzzle games to arcade classics, with saved progress, best scores, and offline support, each backed by logic tests.",
       metrics: [
-        { label: "Games", value: "17" },
+        { label: "Games", value: "26" },
         { label: "Build step", value: "None" },
         { label: "Offline", value: "Service worker" },
         { label: "Tests", value: "node:test" }
       ]
     },
-    github: "https://github.com/geosaurus98/GamesApp"
+    github: "https://github.com/geosaurus98/GamesApp",
+    demo: "https://geosaurus98.github.io/GamesApp/"
+  },
+  {
+    id: "card-game-rulebook",
+    title: "Card Game Rulebook",
+    subtitle: "Personal project · Installable web app",
+    category: "software",
+    description: "An offline web app with the rules for 254 card and dice games, organised by number of players, plus a score tracker and a game picker for when the group can't decide.",
+    tags: [
+      "JavaScript",
+      "PWA",
+      "HTML/CSS",
+      "Playwright"
+    ],
+    detail: {
+      overview: "The rulebook covers 230 card games, including 72 one-player solitaires, and 24 dice games, each with equipment, objective, setup, play, scoring and variations. It is organised by player count, searchable, and works fully offline once installed on a phone.",
+      highlights: [
+        "Kept all game data in one JSON file, separate from the views, so games can be added without touching code.",
+        "Mapped brand names such as Uno, Yahtzee and Phase 10 to the traditional games they are based on, so search finds them.",
+        "Added a three-line quick start at the top of every rules page for teaching a game at the table.",
+        "Built a per-game score tracker with round history, undo, a target score and export to CSV or the phone's share sheet.",
+        "Added a game picker filtered by players, difficulty, play time and equipment, plus tags, favourites, dark mode and text sizing.",
+        "Checked every screen offline with a Playwright script."
+      ],
+      challenge: "A rules app is only useful at the table, often with no signal, so it had to load instantly, work offline and stay readable on a phone. Keeping hundreds of games consistent meant treating the rules as structured data rather than pages of text.",
+      outcome: "Delivered an installable rulebook with 254 games, a score tracker and a game picker, written in plain HTML, CSS and JavaScript with no framework or build step.",
+      metrics: [
+        { label: "Games", value: "254" },
+        { label: "Build step", value: "None" },
+        { label: "Offline", value: "Service worker" },
+        { label: "Checks", value: "Playwright" }
+      ]
+    },
+    github: "https://github.com/geosaurus98/Card-Game-App",
+    demo: "https://geosaurus98.github.io/Card-Game-App/"
   },
   {
     id: "2048-ml",
